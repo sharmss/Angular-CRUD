@@ -1,0 +1,44 @@
+
+
+<form [formGroup]="myForm">
+  <input type="text" placeholder="Enter Name" formControlName="username"><br><br>
+  <div style="color: green;" 
+  *ngIf="this.myForm.get('username')?.invalid && this.myForm.get('username')?.touched">
+  Username Required</div>
+  <input type="email" placeholder="Enter Email" formControlName="email"><br><br>
+   <div style="color: green;" 
+  *ngIf="this.myForm.get('email')?.invalid && this.myForm.get('email')?.touched">
+  Email Required</div>
+  <button (click)="submit()">Login</button>
+</form>
+
+<hr>
+<h1>User List</h1>
+<table border="3">
+<th>Id</th>
+<th>Name</th>
+<th>Email</th>
+<th>Action</th>
+
+<tr *ngFor="let u of user">
+  <td>{{u.id}}</td>
+  <td>{{u.username}}</td>
+  <td>{{u.email}}</td>
+  <td>
+    <button (click)="delete(u.id)">Delete</button>
+    <button (click)="edit(u)" >Edit</button>
+  </td>
+  
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
